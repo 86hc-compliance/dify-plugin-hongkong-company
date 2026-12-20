@@ -1,0 +1,63 @@
+identity:
+  name: assess_bank_eligibility
+  author: 86hc-compliance
+  label:
+    en_US: Assess Bank Account Eligibility
+    zh_Hans: 香港银行开户准入评估
+    zh_Hant: 香港銀行開戶准入評估
+description:
+  human:
+    en_US: Free evaluation of corporate bank account opening eligibility, document readiness, and official tariffs for HSBC Hong Kong and OCBC Bank.
+    zh_Hans: 免费评估香港公司在汇丰银行 (HSBC) 及华侨银行 (OCBC) 的开户准入资质、资费阶梯与法定 KYC 材料清单。
+    zh_Hant: 免費評估香港公司在滙豐銀行 (HSBC) 及華僑銀行 (OCBC) 的開戶准入資質、收費標準與法定 KYC 材料清單。
+  llm: Free evaluation of corporate bank account opening eligibility, KYC document readiness checklist, and official bank tariffs for HSBC Hong Kong and OCBC Bank.
+
+parameters:
+  - name: company
+    type: string
+    required: true
+    label:
+      en_US: Company Identifier
+      zh_Hans: 公司标识
+      zh_Hant: 公司標識
+    human_description:
+      en_US: Company 7-digit CR No. (<= 3352767 or F+7 digits, e.g. 2442486), 8-digit BRN, or legal name.
+      zh_Hans: 输入公司 7 位公司编号（<= 3352767 或 F+7 位）、8 位商业登记号码或法定注册名称。
+      zh_Hant: 輸入公司 7 位公司編號（<= 3352767 或 F+7 位）、8 位商業登記號碼或法定註冊名稱。
+    llm_description: Company CR number, 8-digit BRN/UBI, or legal name.
+    form: llm
+
+  - name: target_bank
+    type: select
+    required: false
+    default: all
+    options:
+      - value: all
+        label:
+          en_US: All Supported Banks (HSBC HK + OCBC Bank)
+          zh_Hans: 全部支持银行 (汇丰 + 华侨)
+          zh_Hant: 全部支援銀行 (滙豐 + 華僑)
+      - value: hsbc
+        label:
+          en_US: HSBC Hong Kong
+          zh_Hans: 汇丰银行香港 (HSBC HK)
+          zh_Hant: 滙豐銀行香港 (HSBC HK)
+      - value: ocbc
+        label:
+          en_US: OCBC Bank (Hong Kong)
+          zh_Hans: 华侨银行香港 (OCBC Bank)
+          zh_Hant: 華僑銀行香港 (OCBC Bank)
+    label:
+      en_US: Target Bank
+      zh_Hans: 目标银行
+      zh_Hant: 目標銀行
+    human_description:
+      en_US: Choose target bank for assessment.
+      zh_Hans: 选择要评估的目标银行。
+      zh_Hant: 選擇要評估的目標銀行。
+    llm_description: "Target bank: all, hsbc, or ocbc."
+    form: form
+
+extra:
+  python:
+    source: tools/assess_bank_eligibility.py

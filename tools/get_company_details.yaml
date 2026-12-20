@@ -1,0 +1,32 @@
+identity:
+  name: get_company_details
+  author: 86hc-compliance
+  label:
+    en_US: Get Company Statutory Profile
+    zh_Hans: 获取公司全息法定档案
+    zh_Hant: 獲取公司全息法定檔案
+description:
+  human:
+    en_US: Retrieve full statutory intelligence including verified 8-digit BRN, registered office address, former names history, and ICRIS filing summary.
+    zh_Hans: 获取香港法团法定详情：核验的 8 位商业登记号码 (BRN)、注册办事处地址、历史曾用名及 ICRIS 存档文件摘要。
+    zh_Hant: 獲取香港法團法定詳情：核驗的 8 位商業登記號碼 (BRN)、註冊辦事處地址、歷史曾用名及 ICRIS 存檔文件摘要。
+  llm: Retrieve comprehensive statutory intelligence for a Hong Kong corporation. Returns verified 8-digit BRN, registered office address, former names history, and verified ICRIS filing summary.
+
+parameters:
+  - name: company
+    type: string
+    required: true
+    label:
+      en_US: Company CR / BRN / Name
+      zh_Hans: 公司 CR / BRN / 准确名称
+      zh_Hant: 公司 CR / BRN / 準確名稱
+    human_description:
+      en_US: Enter company 7-digit CR No. (<= 3352767 or F+7 digits, e.g. 2442486), 8-digit BRN (e.g. 66820292), or exact registered name.
+      zh_Hans: 输入公司 7 位公司编号（<= 3352767 或 F+7 位，如 2442486）、8 位商业登记号码 (BRN) 或准确注册名称。
+      zh_Hant: 輸入公司 7 位公司編號（<= 3352767 或 F+7 位，如 2442486）、8 位商業登記號碼 (BRN) 或準確註冊名稱。
+    llm_description: Company CR number, 8-digit BRN/UBI, or exact registered name.
+    form: llm
+
+extra:
+  python:
+    source: tools/get_company_details.py

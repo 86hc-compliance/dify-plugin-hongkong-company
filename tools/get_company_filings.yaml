@@ -1,0 +1,46 @@
+identity:
+  name: get_company_filings
+  author: 86hc-compliance
+  label:
+    en_US: Get ICRIS Filing Dossier Index
+    zh_Hans: 获取公司备存卷宗目录 (ICRIS)
+    zh_Hant: 獲取公司備存卷宗目錄 (ICRIS)
+description:
+  human:
+    en_US: Inspect authentic Companies Registry (ICRIS) filing records with valid barcodes, filing dates, and form codes (NAR1, NNC1, ND2A, Articles of Association).
+    zh_Hans: 调阅香港公司注册处 (ICRIS) 备存卷宗索引（含真实条形码 Barcode、申报日期与表格代码 NAR1、NNC1、ND2A、组织章程细则）。
+    zh_Hant: 調閱香港公司註冊處 (ICRIS) 備存卷宗索引（含真實條形碼 Barcode、申報日期與表格代碼 NAR1、NNC1、ND2A、組織章程細則）。
+  llm: Inspect authentic Companies Registry (ICRIS) filing records with valid barcodes, filing dates, form codes (NAR1, NNC1, ND2A, Articles of Association), and HKD tariffs.
+
+parameters:
+  - name: identifier
+    type: string
+    required: true
+    label:
+      en_US: Company CR / BRN / Name
+      zh_Hans: 公司标识 (CR / BRN / 名称)
+      zh_Hant: 公司標識 (CR / BRN / 名稱)
+    human_description:
+      en_US: Company 7-digit CR No. (<= 3352767 or F+7 digits, e.g. 2442486), 8-digit BRN, or legal name.
+      zh_Hans: 输入香港公司 7 位公司编号（<= 3352767 或 F+7 位）、8 位商业登记号码或法定注册名称。
+      zh_Hant: 輸入香港公司 7 位公司編號（<= 3352767 或 F+7 位）、8 位商業登記號碼或法定註冊名稱。
+    llm_description: Company CR number, 8-digit BRN/UBI, or legal name.
+    form: llm
+
+  - name: form_code
+    type: string
+    required: false
+    label:
+      en_US: Filter Form Code
+      zh_Hans: 表格代码过滤
+      zh_Hant: 表格代碼過濾
+    human_description:
+      en_US: Optional filter, e.g. NAR1 (Annual Return), NNC1 (Incorporation Form), ND2A (Notice of Change of Company Secretary and Director), A&A (Articles of Association).
+      zh_Hans: 选填。如 NAR1 (周年申报表)、NNC1 (法团成立表格)、ND2A (更改公司秘书及董事通知书)、A&A (组织章程细则)。
+      zh_Hant: 選填。如 NAR1 (周年申報表)、NNC1 (法團成立表格)、ND2A (更改公司秘書及董事通知書)、A&A (組織章程細則)。
+    llm_description: Optional statutory form code filter (NAR1, NNC1, ND2A, A&A).
+    form: form
+
+extra:
+  python:
+    source: tools/get_company_filings.py

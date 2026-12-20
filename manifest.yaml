@@ -1,0 +1,40 @@
+version: 1.0.1
+type: plugin
+author: 86hc-compliance
+name: hongkong_company
+label:
+  en_US: Hong Kong Company Search & KYB (86HC)
+  zh_Hans: 香港企业查册与商业尽调 (86HC)
+  zh_Hant: 香港企業查冊與商業盡調 (86HC)
+description:
+  en_US: Search 3.9M+ Hong Kong statutory corporations, verify 8-digit Business Registration Number (BRN / UBI), inspect ICRIS filing records, and pre-screen corporate bank account opening.
+  zh_Hans: 检索 394 万+ 香港法定法团名册、核验 8 位商业登记号码 (BRN / UBI)、调取 ICRIS 真实卷宗索引及汇丰/华侨银行开户准入评估。
+  zh_Hant: 檢索 394 萬+ 香港法定法團名冊、核驗 8 位商業登記號碼 (BRN / UBI)、調取 ICRIS 真實卷宗索引及滙豐/華僑銀行開戶准入評估。
+icon: icon.svg
+icon_dark: icon.svg
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+    - provider/hongkong_company.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: "1.0.0"
+created_at: "2026-11-01T21:00:00+08:00"
+privacy: PRIVACY.md
+contact: support@86hc.com
+repo: https://github.com/86hc-compliance/dify-plugin-hongkong-company
+verified: false
+tags:
+  - business
+  - utilities

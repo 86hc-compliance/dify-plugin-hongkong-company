@@ -1,0 +1,39 @@
+identity:
+  author: 86hc-compliance
+  name: hongkong_company
+  label:
+    en_US: Hong Kong Company Search & KYB
+    zh_Hans: 香港企业查册与商业尽调
+    zh_Hant: 香港企業查冊與商業盡調
+  description:
+    en_US: Official Hong Kong corporate search and KYB intelligence powered by 86hc.com (HC BUSINESS LIMITED).
+    zh_Hans: 由 86hc.com（恒诚商务有限公司）提供的香港企业官方查册与商业尽职调查工具。
+    zh_Hant: 由 86hc.com（恒誠商務有限公司）提供的香港企業官方查冊與商業盡職調查工具。
+  icon: icon.svg
+  tags:
+    - business
+    - utilities
+
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: false
+    label:
+      en_US: 86HC API Key
+      zh_Hans: 86HC API 密钥
+      zh_Hant: 86HC API 金鑰
+    help:
+      en_US: Optional. Zero-Key trial supported. Enter your `hkq_live_...` key from https://www.86hc.com/user?tab=mcp#mcp to unlock higher daily quotas.
+      zh_Hans: 选填。支持免 Key 每日免费体验。前往 https://www.86hc.com/user?tab=mcp#mcp 免费获取专属 API Key 可解锁每日 20 家查询额度。
+      zh_Hant: 選填。支援免 Key 每日免費體驗。前往 https://www.86hc.com/user?tab=mcp#mcp 免費獲取專屬 API Key 可解鎖每日 20 家查詢額度。
+    url: https://www.86hc.com/user?tab=mcp#mcp
+
+tools:
+  - tools/search_companies.yaml
+  - tools/get_company_details.yaml
+  - tools/get_company_filings.yaml
+  - tools/assess_bank_eligibility.yaml
+
+extra:
+  python:
+    source: provider/hongkong_company.py

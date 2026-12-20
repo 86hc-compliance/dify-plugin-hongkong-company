@@ -1,0 +1,47 @@
+identity:
+  name: search_companies
+  author: 86hc-compliance
+  label:
+    en_US: Search Hong Kong Companies
+    zh_Hans: 搜索香港公司
+    zh_Hant: 搜尋香港公司
+description:
+  human:
+    en_US: Search 3.9M+ Hong Kong companies by English name, Chinese name, 8-digit BRN, or 7-digit CR No. (<= 3352767 or F+7 digits).
+    zh_Hans: 检索 394 万+ 香港法定公司名册（支持英文名、中文名、8 位商业登记号码或 7 位公司编号 <= 3352767 或 F+7 位）。
+    zh_Hant: 檢索 394 萬+ 香港法定公司名冊（支援英文名、中文名、8 位商業登記號碼或 7 位公司編號 <= 3352767 或 F+7 位）。
+  llm: Search for live and dissolved Hong Kong corporations by English name, Chinese name, 8-digit BRN/UBI, or 7-digit CR No. (<= 3352767 or F+7 digits for non-HK companies). Returns canonical URL, statutory status (Live/Dissolved), incorporation date, and CR number.
+
+parameters:
+  - name: query
+    type: string
+    required: true
+    label:
+      en_US: Company Name / BRN / CR No.
+      zh_Hans: 公司名称 / BRN / CR 编号
+      zh_Hant: 公司名稱 / BRN / CR 編號
+    human_description:
+      en_US: Company English name (e.g. HC BUSINESS LIMITED), Chinese name (e.g. 恒誠商務), 8-digit BRN, or 7-digit CR No. (<= 3352767 or F+7 digits).
+      zh_Hans: 输入香港公司英文名、中文名、8 位商业登记号码 (BRN) 或 7 位公司编号 (CR No.，<= 3352767 或 F+7 位)。
+      zh_Hant: 輸入香港公司英文名、中文名、8 位商業登記號碼 (BRN) 或 7 位公司編號 (CR No.，<= 3352767 或 F+7 位)。
+    llm_description: Company English name, Chinese name, 8-digit BRN/UBI, or 7-digit CR No. (<= 3352767 or F+7 digits).
+    form: llm
+
+  - name: limit
+    type: number
+    required: false
+    default: 5
+    label:
+      en_US: Result Limit
+      zh_Hans: 最大返回条数
+      zh_Hant: 最大返回筆數
+    human_description:
+      en_US: Maximum number of companies to return (1-20, default is 5).
+      zh_Hans: 最多返回的匹配企业数量（1 至 20，默认为 5）。
+      zh_Hant: 最多返回的匹配企業數量（1 至 20，預設為 5）。
+    llm_description: Maximum number of records to return (1-20).
+    form: form
+
+extra:
+  python:
+    source: tools/search_companies.py
